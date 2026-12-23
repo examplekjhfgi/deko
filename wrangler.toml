@@ -1,0 +1,28 @@
+# Dekho — Cloudflare Pages (direct upload is the current deploy route).
+# Production bindings live in the Cloudflare dashboard for the
+# helloshanto95@gmail.com account and are authoritative:
+#   DB        -> D1 database "dekho-db"
+#   VIDEOS_KV -> Workers KV namespace "dekho-videos"
+# There is NO R2 bucket bound in production (R2 needs a card/PayPal that
+# has not been added). The code uses R2 only if a VIDEOS binding exists,
+# otherwise it falls back to VIDEOS_KV chunked storage.
+# Do not deploy with this file until database_id / KV id for the target
+# account are filled in below; a wrangler deploy with missing or wrong
+# bindings can break the backend. Dashboard ZIP upload keeps bindings.
+name = "dekho-video"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-21"
+
+# Optional Railway FFmpeg service. Configure values in Cloudflare dashboard;
+# keep secrets out of this file:
+# MEDIA_SERVICE_URL, MEDIA_SERVICE_TOKEN, MEDIA_SOURCE_SECRET,
+# MEDIA_ALLOWED_SOURCE_HOSTS
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dekho-db"
+# database_id = "" # fill from the target account before any wrangler deploy
+
+[[kv_namespaces]]
+binding = "VIDEOS_KV"
+# id = "" # fill from the target account before any wrangler deploy
